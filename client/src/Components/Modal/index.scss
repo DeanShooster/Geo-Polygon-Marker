@@ -1,0 +1,102 @@
+@use '../../Style/global.scss' as *;
+@use '../../Style/mixin.scss' as *;
+
+.modal-module {
+  @include flex-center;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  padding: 1.25rem;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: rgba(#000, 0.68);
+  color: $text-color;
+  font-family: $main-font;
+  animation: modal-overlay-fade-in 0.2s ease forwards;
+
+  .card {
+    position: relative;
+    width: min(100%, 26rem);
+    max-height: min(90dvh, 40rem);
+    padding: 2.5rem 1.75rem 1.75rem;
+    border: 1px solid rgba($text-color, 0.1);
+    border-radius: 1.25rem;
+    background:
+      linear-gradient(180deg, rgba($text-color, 0.04) 0%, rgba($text-color, 0) 28%),
+      rgba($main-color, 0.96);
+    box-shadow:
+      0 1.5rem 3rem rgba(#000, 0.38),
+      inset 0 1px 0 rgba($text-color, 0.08);
+    overflow: hidden;
+    animation: modal-card-fade-in 0.24s ease forwards;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 42%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, $accent, transparent);
+      transform: translateX(-50%);
+    }
+  }
+
+  .close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid rgba($text-color, 0.12);
+    border-radius: 0.5rem;
+    background: rgba($text-color, 0.04);
+    color: rgba($text-color, 0.72);
+    font: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: $button-transition-effect;
+
+    &:hover {
+      border-color: rgba($accent, 0.45);
+      background: rgba($accent, 0.12);
+      color: $text-color;
+    }
+  }
+}
+
+@keyframes modal-overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-card-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-module,
+  .modal-module .card {
+    animation: none;
+  }
+}

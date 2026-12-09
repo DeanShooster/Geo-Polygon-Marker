@@ -1,0 +1,17 @@
+# Either client or server can also be pushed on its own.
+# Those folders keep their own .gitignore files.
+
+.DS_Store
+Thumbs.db
+
+client/node_modules/
+client/dist/
+client/dist-ssr/
+client/.env
+client/*.local
+
+server/**/bin/
+server/**/obj/
+server/.vs/
+server/**/*.user
+server/**/*.suo

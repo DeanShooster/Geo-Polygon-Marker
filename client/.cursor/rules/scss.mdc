@@ -1,0 +1,15 @@
+---
+description: Folder and SCSS layout matching the Modules, Api, Util, and Style structure
+globs: "**/*.{scss,tsx,ts}"
+alwaysApply: false
+---
+
+# Project layout
+
+- Pages live in `src/Modules/<Name>/index.tsx` and export a named component. Child pieces are folders beside it, each with `index.tsx` and `index.scss`.
+- HTTP calls live in `src/Api`. `config.ts` owns `serverAPI` and `ENDPOINTS`. Each area has its own file and its `useSWR` read hook.
+- Helpers live in `src/Util`.
+- User-facing copy lives in `src/Dictionary`. Components call it through `useDictionary().get('Section.Key', params)` from `src/Context/DictionaryContext`. Code outside React calls `getDictionary`.
+- `src/Style/global.scss` holds fonts and color variables. `src/Style/mixin.scss` holds shared mixins such as `panel`, `button-row`, `hint`, and `themed-scrollbar`.
+- `src/Style/app.scss` holds the document reset and the `.app` shell. Import it from `App.tsx`.
+- A component stylesheet `@use`s `global.scss` and `mixin.scss`, and only adds rules that belong to that component.

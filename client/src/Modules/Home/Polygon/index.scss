@@ -1,0 +1,7 @@
+@use '../../../Style/mixin.scss' as *;
+
+.polygon-panel {
+  @include panel;
+  @include button-row;
+  @include hint;
+}
